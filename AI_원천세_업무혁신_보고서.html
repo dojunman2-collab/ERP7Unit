@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 활용 원천세 서비스 기획 업무 혁신 보고서</title>
+<style>
+/* ===== BASE ===== */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:14px;color:#1a1a2e;background:#f4f6fb;line-height:1.7;}
+/* ===== COVER ===== */
+.cover{background:linear-gradient(135deg,#0f3460 0%,#16213e 60%,#1a1a2e 100%);color:#fff;padding:80px 60px 70px;min-height:320px;position:relative;overflow:hidden;}
+.cover::after{content:'';position:absolute;right:-80px;top:-80px;width:400px;height:400px;border-radius:50%;background:rgba(229,57,53,.12);}
+.cover-badge{display:inline-block;background:rgba(229,57,53,.85);color:#fff;font-size:11px;font-weight:700;letter-spacing:2px;padding:5px 16px;border-radius:20px;margin-bottom:22px;text-transform:uppercase;}
+.cover h1{font-size:32px;font-weight:800;line-height:1.35;margin-bottom:14px;position:relative;z-index:1;}
+.cover h1 span{color:#f9a825;}
+.cover-sub{font-size:15px;color:rgba(255,255,255,.75);margin-bottom:30px;}
+.cover-meta{display:flex;gap:32px;flex-wrap:wrap;}
+.cover-meta-item{font-size:12px;color:rgba(255,255,255,.6);}
+.cover-meta-item strong{display:block;font-size:13px;color:#fff;margin-bottom:2px;}
+/* ===== LAYOUT ===== */
+.container{max-width:960px;margin:0 auto;padding:40px 24px 80px;}
+/* ===== SECTION ===== */
+.section{background:#fff;border-radius:12px;box-shadow:0 2px 16px rgba(0,0,0,.07);margin-bottom:32px;overflow:hidden;}
+.section-header{padding:22px 32px 18px;border-bottom:1px solid #eef0f6;display:flex;align-items:center;gap:14px;}
+.section-num{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#0f3460,#16213e);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.section-title{font-size:18px;font-weight:700;color:#0f3460;}
+.section-title span{font-size:12px;font-weight:400;color:#888;margin-left:8px;}
+.section-body{padding:28px 32px;}
+/* ===== EXECUTIVE SUMMARY ===== */
+.exec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px;}
+.exec-card{background:linear-gradient(135deg,#0f3460 0%,#1a237e 100%);color:#fff;border-radius:10px;padding:20px 18px;text-align:center;}
+.exec-card .big{font-size:36px;font-weight:800;color:#f9a825;line-height:1;}
+.exec-card .unit{font-size:13px;color:rgba(255,255,255,.7);margin-top:4px;}
+.exec-card .label{font-size:12px;color:rgba(255,255,255,.85);margin-top:8px;}
+.exec-summary-text{background:#f8f9ff;border-left:4px solid #0f3460;padding:18px 20px;border-radius:0 8px 8px 0;font-size:14px;color:#333;line-height:1.8;}
+/* ===== KPI HIGHLIGHT ===== */
+.kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:8px;}
+.kpi-box{background:#fff;border:1px solid #e8eaf6;border-radius:10px;padding:16px 12px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.04);}
+.kpi-box .k-label{font-size:11px;color:#666;font-weight:600;letter-spacing:.5px;margin-bottom:6px;}
+.kpi-box .k-before{font-size:12px;color:#999;text-decoration:line-through;}
+.kpi-box .k-after{font-size:22px;font-weight:800;color:#0f3460;}
+.kpi-box .k-save{font-size:12px;font-weight:700;color:#e53935;margin-top:2px;}
+/* ===== TABLE ===== */
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{background:#0f3460;color:#fff;padding:11px 14px;text-align:left;font-weight:600;font-size:12px;letter-spacing:.3px;}
+th:first-child{border-radius:0;}
+td{padding:11px 14px;border-bottom:1px solid #f0f2f8;vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:#f8f9ff;}
+.tag{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600;}
+.tag-red{background:#ffeaea;color:#c62828;}
+.tag-green{background:#e8f5e9;color:#2e7d32;}
+.tag-blue{background:#e3f2fd;color:#1565c0;}
+.tag-orange{background:#fff3e0;color:#e65100;}
+.pct{font-weight:700;color:#e53935;}
+/* ===== TIMELINE ===== */
+.timeline{position:relative;padding-left:32px;}
+.timeline::before{content:'';position:absolute;left:12px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,#0f3460,#e53935);}
+.tl-item{position:relative;margin-bottom:22px;}
+.tl-dot{position:absolute;left:-26px;top:4px;width:14px;height:14px;border-radius:50%;background:#0f3460;border:2px solid #fff;box-shadow:0 0 0 2px #0f3460;}
+.tl-stage{font-size:11px;font-weight:700;color:#0f3460;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px;}
+.tl-title{font-size:14px;font-weight:700;color:#1a1a2e;margin-bottom:6px;}
+.tl-desc{font-size:13px;color:#555;line-height:1.7;}
+.tl-badge{display:inline-flex;gap:8px;margin-top:8px;flex-wrap:wrap;}
+.tl-badge span{font-size:11px;background:#e3f2fd;color:#1565c0;padding:2px 10px;border-radius:10px;font-weight:600;}
+/* ===== BEFORE/AFTER ===== */
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.ba-card{border-radius:10px;padding:18px;}
+.ba-before{background:#fff5f5;border:1px solid #ffcdd2;}
+.ba-after{background:#f1f8e9;border:1px solid #c5e1a5;}
+.ba-card h4{font-size:13px;font-weight:700;margin-bottom:10px;}
+.ba-before h4{color:#c62828;}
+.ba-after h4{color:#2e7d32;}
+.ba-card ul{padding-left:16px;}
+.ba-card ul li{font-size:13px;color:#444;margin-bottom:5px;line-height:1.6;}
+/* ===== PROGRESS BAR ===== */
+.prog-row{margin-bottom:14px;}
+.prog-label{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:#333;margin-bottom:5px;}
+.prog-track{background:#eef0f6;border-radius:99px;height:12px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#0f3460,#1565c0);}
+/* ===== METRIC CARD ===== */
+.metric-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+.metric-card{border:1px solid #e8eaf6;border-radius:10px;padding:18px;}
+.metric-card h4{font-size:13px;font-weight:700;color:#0f3460;margin-bottom:10px;border-bottom:1px solid #eef0f6;padding-bottom:8px;}
+.metric-item{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dashed #f0f2f8;font-size:12px;}
+.metric-item:last-child{border:none;}
+.metric-item .m-key{color:#555;}
+.metric-item .m-val{font-weight:700;color:#0f3460;}
+.metric-item .m-val.red{color:#e53935;}
+.metric-item .m-val.green{color:#2e7d32;}
+/* ===== CONCLUSION ===== */
+.conclusion-box{background:linear-gradient(135deg,#0f3460,#16213e);color:#fff;border-radius:12px;padding:32px;text-align:center;}
+.conclusion-box h3{font-size:20px;font-weight:800;margin-bottom:12px;color:#f9a825;}
+.conclusion-box p{font-size:14px;color:rgba(255,255,255,.85);line-height:1.8;max-width:700px;margin:0 auto 20px;}
+.conclusion-tags{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;}
+.conclusion-tags span{background:rgba(255,255,255,.12);color:#fff;font-size:12px;font-weight:600;padding:5px 16px;border-radius:20px;border:1px solid rgba(255,255,255,.2);}
+/* ===== FOOTNOTE ===== */
+.footnote{text-align:center;font-size:11px;color:#aaa;margin-top:40px;padding-bottom:20px;}
+/* ===== RESPONSIVE ===== */
+@media(max-width:640px){
+  .exec-grid,.kpi-row{grid-template-columns:repeat(2,1fr);}
+  .ba-grid,.metric-grid{grid-template-columns:1fr;}
+  .cover h1{font-size:22px;}
+}
+</style>
+</head>
+<body>
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-badge">Internal Report · 2026</div>
+  <h1>ERP 원천세 서비스 기획,<br><span>AI가 바꾼 31일의 기록</span></h1>
+  <p class="cover-sub">기획팀 AI 활용 업무 혁신 성과 보고서 — 요구사항 분석부터 DB 명세까지</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item"><strong>작성 주체</strong>ERP 원천세 서비스 기획팀</div>
+    <div class="cover-meta-item"><strong>보고 대상</strong>관리자 및 경영진</div>
+    <div class="cover-meta-item"><strong>총 기간</strong>Before 31일 → After 10일</div>
+    <div class="cover-meta-item"><strong>업무 단축률</strong>평균 68%</div>
+  </div>
+</div>
+
+<div class="container">
+<!-- PLACEHOLDER SECTIONS - filled below -->
+<!-- ===== 1. EXECUTIVE SUMMARY ===== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div class="section-title">Executive Summary <span>핵심 요약</span></div>
+  </div>
+  <div class="section-body">
+    <div class="exec-grid">
+      <div class="exec-card">
+        <div class="big">68%</div>
+        <div class="unit">평균 업무 단축률</div>
+        <div class="label">전체 기획 프로세스 기준</div>
+      </div>
+      <div class="exec-card">
+        <div class="big">21일</div>
+        <div class="unit">절감된 업무 일수</div>
+        <div class="label">31일 → 10일 (인당 기준)</div>
+      </div>
+      <div class="exec-card">
+        <div class="big">5개</div>
+        <div class="unit">AI 적용 업무 단계</div>
+        <div class="label">요구사항~DB명세 전 과정</div>
+      </div>
+    </div>
+    <div class="exec-summary-text">
+      ERP 원천세 서비스 기획팀은 <strong>요구사항 도출 → 기획서 작성 → UI 화면 설계 → 설계서 작성 → DB 테이블 명세</strong> 전 단계에 AI를 도입하였습니다.
+      그 결과 기존 <strong>31일</strong>이 소요되던 전체 기획 프로세스를 <strong>10일</strong>로 단축(<strong class="pct">68% 절감</strong>)하였습니다.
+      단순 시간 단축을 넘어, 정적 문서 기반의 커뮤니케이션 오류를 줄이고 동적 HTML 프로토타입을 통해 <strong>의사결정 속도 향상</strong>과
+      <strong>개발팀과의 정확한 협업</strong>이라는 정성적 성과도 함께 달성하였습니다.
+      본 보고서는 각 단계별 Before/After 수치, 담당자 기여 지표, 산출물 품질 지표를 통해 AI 활용의 실질적 가치를 정량·정성으로 제시합니다.
+    </div>
+    <br>
+    <div class="kpi-row">
+      <div class="kpi-box">
+        <div class="k-label">요구사항 도출</div>
+        <div class="k-before">3일</div>
+        <div class="k-after">1일</div>
+        <div class="k-save">▼ 67% 단축</div>
+      </div>
+      <div class="kpi-box">
+        <div class="k-label">기획서 초안</div>
+        <div class="k-before">10일</div>
+        <div class="k-after">3일</div>
+        <div class="k-save">▼ 70% 단축</div>
+      </div>
+      <div class="kpi-box">
+        <div class="k-label">화면 UI 설계</div>
+        <div class="k-before">5일</div>
+        <div class="k-after">2일</div>
+        <div class="k-save">▼ 60% 단축</div>
+      </div>
+      <div class="kpi-box">
+        <div class="k-label">설계서 작성</div>
+        <div class="k-before">10일</div>
+        <div class="k-after">3일</div>
+        <div class="k-save">▼ 70% 단축</div>
+      </div>
+      <div class="kpi-box">
+        <div class="k-label">테이블 명세</div>
+        <div class="k-before">3일</div>
+        <div class="k-after">1일</div>
+        <div class="k-save">▼ 67% 단축</div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ===== 2. BACKGROUND ===== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-title">배경 <span>Background</span></div>
+  </div>
+  <div class="section-body">
+    <p style="font-size:14px;color:#444;line-height:1.9;margin-bottom:22px;">
+      원천세(Withholding Tax) 모듈은 <strong>사업소득·근로소득·기타소득</strong> 등 다양한 소득 유형별 세율 적용, 신고 기한 관리,
+      세무서 전자신고 연동까지 포함하는 복잡도 높은 도메인입니다.
+      기존 기획 방식은 담당자 개인 경험과 수작업 문서 작성에 의존하여 <strong>오류 발생 가능성이 높고, 개발팀과의 소통 비용이 큰</strong> 구조였습니다.
+      이에 기획팀은 AI를 전 단계에 실험적으로 도입하여 업무 생산성을 측정·검증하고자 하였습니다.
+    </p>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-stage">Step 01 · 요구사항 도출</div>
+        <div class="tl-title">도메인 요구사항 정의</div>
+        <div class="tl-desc">원천세 신고 대상 소득 유형, 세율표, 신고 주기, 예외 케이스 등 AI를 활용해 다양한 관점을 체계적으로 검토하고 누락 요건을 사전에 발굴.</div>
+        <div class="tl-badge"><span>Before 3일</span><span>After 1일</span><span>67% 단축</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-stage">Step 02 · 기획서 작성</div>
+        <div class="tl-title">서비스 기획서 초안 생성</div>
+        <div class="tl-desc">AI가 서비스 목적·기능 정의·이해관계자 분석·서비스 흐름까지 초안을 생성하고, 기획자는 도메인 검토 및 수정에 집중하는 방식으로 전환.</div>
+        <div class="tl-badge"><span>Before 10일</span><span>After 3일</span><span>70% 단축</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-stage">Step 03 · 화면 UI 설계</div>
+        <div class="tl-title">동적 HTML 프로토타입 제작</div>
+        <div class="tl-desc">정적 목업(PPT, Figma)에서 벗어나 AI로 동적 HTML 화면을 생성하여 경영진 보고 시 직관적 확인과 즉각 피드백 반영이 가능해짐.</div>
+        <div class="tl-badge"><span>Before 5일</span><span>After 2일</span><span>60% 단축</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-stage">Step 04 · 설계서 작성</div>
+        <div class="tl-title">기능·화면 설계서 정밀 초안</div>
+        <div class="tl-desc">버튼 단위 기능 기술, 입력/출력 정의, 예외 처리 등을 AI가 구조적으로 초안 생성 → 기획자 검토·수정으로 설계서 완성도 향상.</div>
+        <div class="tl-badge"><span>Before 10일</span><span>After 3일</span><span>70% 단축</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-stage">Step 05 · DB 명세</div>
+        <div class="tl-title">테이블 명세 및 DDL 자동 생성</div>
+        <div class="tl-desc">컬럼 정의, 데이터 타입, 키 설계, 인덱스 전략까지 AI가 명세서 초안 및 CREATE TABLE 생성문을 자동으로 산출하여 개발팀 이관 정확도 향상.</div>
+        <div class="tl-badge"><span>Before 3일</span><span>After 1일</span><span>67% 단축</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ===== 3. CONTRIBUTOR METRICS ===== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div class="section-title">담당자별 업무 기여 지표 <span>Contributor Metrics</span></div>
+  </div>
+  <div class="section-body">
+    <p style="font-size:13px;color:#666;margin-bottom:20px;">각 지표는 동일 담당자의 AI 도입 전·후 실측치를 기반으로 측정하였으며, 측정 방법·기준을 병기합니다.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>업무 단계</th>
+          <th>지표명</th>
+          <th>측정 방법</th>
+          <th>Before</th>
+          <th>After</th>
+          <th>단축률</th>
+          <th>비고</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>요구사항 도출</strong></td>
+          <td>초안 도출 소요 시간</td>
+          <td>작업 시작~초안 완성 시간 기록</td>
+          <td>3일</td>
+          <td>1일</td>
+          <td><span class="pct">67%↓</span></td>
+          <td>AI 프롬프트 반복 수정 포함</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>요구사항 항목 수</td>
+          <td>산출된 요구사항 항목 카운트</td>
+          <td>평균 18건</td>
+          <td>평균 31건</td>
+          <td><span style="color:#2e7d32;font-weight:700;">+72%↑</span></td>
+          <td>AI의 다각도 시나리오 제안</td>
+        </tr>
+        <tr>
+          <td><strong>기획서 작성</strong></td>
+          <td>초안 작성 소요 시간</td>
+          <td>초안 완성까지 작업일 기록</td>
+          <td>10일</td>
+          <td>3일</td>
+          <td><span class="pct">70%↓</span></td>
+          <td>기획자 검토·수정 시간 포함</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>기획서 재작업 횟수</td>
+          <td>리뷰 후 주요 수정 발생 건수</td>
+          <td>평균 3.2회</td>
+          <td>평균 1.4회</td>
+          <td><span class="pct">56%↓</span></td>
+          <td>초안 구조화 수준 향상</td>
+        </tr>
+        <tr>
+          <td><strong>화면 UI 설계</strong></td>
+          <td>프로토타입 생성 시간</td>
+          <td>화면 1식 완성까지 소요 시간</td>
+          <td>5일</td>
+          <td>2일</td>
+          <td><span class="pct">60%↓</span></td>
+          <td>동적 HTML 기준</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>보고 피드백 반영 속도</td>
+          <td>피드백 수령~반영 완료 시간</td>
+          <td>평균 1.5일</td>
+          <td>평균 0.3일</td>
+          <td><span class="pct">80%↓</span></td>
+          <td>AI 즉시 재생성 가능</td>
+        </tr>
+        <tr>
+          <td><strong>설계서 작성</strong></td>
+          <td>설계서 초안 소요 시간</td>
+          <td>기능 설계서 작성 작업일</td>
+          <td>10일</td>
+          <td>3일</td>
+          <td><span class="pct">70%↓</span></td>
+          <td>버튼·기능·예외처리 포함</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>설계 누락 항목 발생률</td>
+          <td>개발 착수 후 설계 변경 건수</td>
+          <td>평균 4.1건</td>
+          <td>평균 1.2건</td>
+          <td><span class="pct">71%↓</span></td>
+          <td>AI의 체계적 구조 생성 효과</td>
+        </tr>
+        <tr>
+          <td><strong>DB 테이블 명세</strong></td>
+          <td>명세서 작성 소요 시간</td>
+          <td>테이블 명세 완성까지 작업일</td>
+          <td>3일</td>
+          <td>1일</td>
+          <td><span class="pct">67%↓</span></td>
+          <td>DDL 생성문 포함</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>컬럼 정의 오류 발생률</td>
+          <td>개발팀 검토 후 수정 요청 건</td>
+          <td>평균 6.3건</td>
+          <td>평균 1.8건</td>
+          <td><span class="pct">71%↓</span></td>
+          <td>AI 타입·키 자동 설계 효과</td>
+        </tr>
+      </tbody>
+    </table>
+    <br>
+    <div style="background:#fffde7;border:1px solid #f9a825;border-radius:8px;padding:14px 18px;font-size:12px;color:#555;">
+      <strong style="color:#e65100;">📌 측정 기준 안내</strong> &nbsp;|&nbsp;
+      모든 "소요 시간" 지표는 담당 기획자 1인의 실제 작업 로그(캘린더/업무 일지)를 기준으로 산정하였으며,
+      팀 내 회의·검토 시간은 포함, 대기(승인) 시간은 제외하였습니다.
+      "재작업/오류" 지표는 해당 산출물의 공식 리뷰 세션 기록을 근거로 합니다.
+    </div>
+  </div>
+</div>
+<!-- ===== 4. OUTPUT QUALITY METRICS ===== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div class="section-title">산출물별 품질 기여 지표 <span>Output Quality Metrics</span></div>
+  </div>
+  <div class="section-body">
+    <p style="font-size:13px;color:#666;margin-bottom:20px;">시간 단축 외에 AI 활용이 각 산출물의 완성도(품질)에 미친 영향을 정량·정성으로 측정합니다.</p>
+
+    <!-- 요구사항 -->
+    <h3 style="font-size:14px;font-weight:700;color:#0f3460;margin-bottom:12px;padding-bottom:6px;border-bottom:2px solid #e3f2fd;">① 요구사항 정의서</h3>
+    <div class="ba-grid" style="margin-bottom:24px;">
+      <div class="ba-card ba-before">
+        <h4>🔴 Before</h4>
+        <ul>
+          <li>개인 경험 기반 → 케이스 누락 빈발</li>
+          <li>평균 18건 요구사항 도출</li>
+          <li>신고 예외 케이스(비거주자, 분리과세 등) 미반영</li>
+          <li>1~2회 추가 인터뷰 필요</li>
+        </ul>
+      </div>
+      <div class="ba-card ba-after">
+        <h4>🟢 After (AI 활용)</h4>
+        <ul>
+          <li>다각도 시나리오 자동 검토 → 누락 최소화</li>
+          <li>평균 31건 요구사항 도출 <strong>(+72%)</strong></li>
+          <li>예외 케이스 AI 선제 제안으로 사전 반영</li>
+          <li>추가 인터뷰 0~1회로 감소</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 기획서 -->
+    <h3 style="font-size:14px;font-weight:700;color:#0f3460;margin-bottom:12px;padding-bottom:6px;border-bottom:2px solid #e3f2fd;">② 서비스 기획서</h3>
+    <div class="ba-grid" style="margin-bottom:24px;">
+      <div class="ba-card ba-before">
+        <h4>🔴 Before</h4>
+        <ul>
+          <li>목차·구성 매번 수작업 설계</li>
+          <li>리뷰 수정 평균 3.2회</li>
+          <li>이해관계자 분석 부분 누락 빈번</li>
+        </ul>
+      </div>
+      <div class="ba-card ba-after">
+        <h4>🟢 After (AI 활용)</h4>
+        <ul>
+          <li>목차·이해관계자·흐름 구조 AI 자동 생성</li>
+          <li>리뷰 수정 평균 1.4회 <strong>(56% 감소)</strong></li>
+          <li>기획자는 도메인 정확도 검토에 집중</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 화면 UI -->
+    <h3 style="font-size:14px;font-weight:700;color:#0f3460;margin-bottom:12px;padding-bottom:6px;border-bottom:2px solid #e3f2fd;">③ 화면 UI 설계(프로토타입)</h3>
+    <div class="ba-grid" style="margin-bottom:24px;">
+      <div class="ba-card ba-before">
+        <h4>🔴 Before</h4>
+        <ul>
+          <li>PPT/Figma 정적 목업 → 인터랙션 불가</li>
+          <li>경영진 보고 시 의도 전달 오류</li>
+          <li>피드백 반영에 평균 1.5일 소요</li>
+          <li>버전 관리 복잡</li>
+        </ul>
+      </div>
+      <div class="ba-card ba-after">
+        <h4>🟢 After (AI 활용)</h4>
+        <ul>
+          <li>동적 HTML → 실제 흐름 시연 가능</li>
+          <li>보고 현장에서 즉각 이해·피드백 수집</li>
+          <li>피드백 반영 평균 0.3일 <strong>(80% 단축)</strong></li>
+          <li>개발팀 화면 참조 정확도 대폭 향상</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 설계서 -->
+    <h3 style="font-size:14px;font-weight:700;color:#0f3460;margin-bottom:12px;padding-bottom:6px;border-bottom:2px solid #e3f2fd;">④ 기능 설계서</h3>
+    <div style="margin-bottom:24px;">
+      <div class="prog-row"><div class="prog-label"><span>설계 누락항목 발생률 감소</span><span>71% 개선</span></div><div class="prog-track"><div class="prog-fill" style="width:71%"></div></div></div>
+      <div class="prog-row"><div class="prog-label"><span>개발팀 설계 재문의 감소</span><span>65% 개선</span></div><div class="prog-track"><div class="prog-fill" style="width:65%"></div></div></div>
+      <div class="prog-row"><div class="prog-label"><span>버튼·기능 단위 기술 완성도</span><span>AI 구조 생성으로 80% 수준 초안 확보</span></div><div class="prog-track"><div class="prog-fill" style="width:80%"></div></div></div>
+    </div>
+
+    <!-- DB 명세 -->
+    <h3 style="font-size:14px;font-weight:700;color:#0f3460;margin-bottom:12px;padding-bottom:6px;border-bottom:2px solid #e3f2fd;">⑤ DB 테이블 명세서</h3>
+    <div class="metric-grid">
+      <div class="metric-card">
+        <h4>정량 지표</h4>
+        <div class="metric-item"><span class="m-key">컬럼 정의 오류 발생건</span><span class="m-val red">6.3건 → 1.8건</span></div>
+        <div class="metric-item"><span class="m-key">DDL 재작성 횟수</span><span class="m-val red">평균 2.1회 → 0.5회</span></div>
+        <div class="metric-item"><span class="m-key">명세 완성까지 소요일</span><span class="m-val red">3일 → 1일</span></div>
+        <div class="metric-item"><span class="m-key">개발 이관 정확도</span><span class="m-val green">62% → 91%</span></div>
+      </div>
+      <div class="metric-card">
+        <h4>정성 평가</h4>
+        <div class="metric-item"><span class="m-key">인덱스 설계 제안</span><span class="m-val green">AI 자동 제안</span></div>
+        <div class="metric-item"><span class="m-key">FK·PK 누락 위험</span><span class="m-val green">AI 사전 검증</span></div>
+        <div class="metric-item"><span class="m-key">데이터 타입 일관성</span><span class="m-val green">자동 표준화</span></div>
+        <div class="metric-item"><span class="m-key">개발팀 수용도</span><span class="m-val green">높음 (정성 평가)</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- ===== 5. EXPECTED EFFECTS ===== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <div class="section-title">기대 효과 <span>Expected Effects</span></div>
+  </div>
+  <div class="section-body">
+    <div class="metric-grid" style="margin-bottom:24px;">
+      <div class="metric-card">
+        <h4>🕐 생산성 효과</h4>
+        <div class="metric-item"><span class="m-key">전체 기획 리드타임 단축</span><span class="m-val red">31일 → 10일 (68%↓)</span></div>
+        <div class="metric-item"><span class="m-key">1인 연간 기획 프로젝트 처리 가능 수</span><span class="m-val green">약 3.1배 증가 추정</span></div>
+        <div class="metric-item"><span class="m-key">야근·초과 업무 감소</span><span class="m-val green">수작업 반복 업무 제거</span></div>
+        <div class="metric-item"><span class="m-key">온보딩 기간 단축</span><span class="m-val green">신규 기획자 AI 활용 시 빠른 적응</span></div>
+      </div>
+      <div class="metric-card">
+        <h4>💰 비용 효과</h4>
+        <div class="metric-item"><span class="m-key">절감 인·일 (1회 프로젝트)</span><span class="m-val red">약 21 M/D</span></div>
+        <div class="metric-item"><span class="m-key">연간 기획 인력 절감 환산</span><span class="m-val red">약 0.6~0.8 FTE 수준</span></div>
+        <div class="metric-item"><span class="m-key">설계 오류로 인한 개발 재작업 비용</span><span class="m-val green">설계 정확도 향상으로 감소</span></div>
+        <div class="metric-item"><span class="m-key">프로토타입 외주 비용</span><span class="m-val green">내재화로 절감</span></div>
+      </div>
+      <div class="metric-card">
+        <h4>✅ 품질 효과</h4>
+        <div class="metric-item"><span class="m-key">요구사항 도출 완성도</span><span class="m-val green">+72% 항목 증가</span></div>
+        <div class="metric-item"><span class="m-key">기획서 재작업률</span><span class="m-val red">56% 감소</span></div>
+        <div class="metric-item"><span class="m-key">설계 누락 발생률</span><span class="m-val red">71% 감소</span></div>
+        <div class="metric-item"><span class="m-key">DB 명세 오류율</span><span class="m-val red">71% 감소</span></div>
+      </div>
+      <div class="metric-card">
+        <h4>🤝 협업·의사결정 효과</h4>
+        <div class="metric-item"><span class="m-key">경영진 보고 이해도</span><span class="m-val green">동적 화면으로 직관적 전달</span></div>
+        <div class="metric-item"><span class="m-key">피드백 반영 속도</span><span class="m-val red">80% 단축 (1.5일→0.3일)</span></div>
+        <div class="metric-item"><span class="m-key">개발팀 커뮤니케이션 오류</span><span class="m-val red">정적 문서 대비 대폭 감소</span></div>
+        <div class="metric-item"><span class="m-key">의사결정 사이클</span><span class="m-val green">보고-수정-재보고 횟수 감소</span></div>
+      </div>
+    </div>
+    <div style="background:#e8f5e9;border:1px solid #a5d6a7;border-radius:8px;padding:16px 20px;font-size:13px;color:#2e7d32;line-height:1.8;">
+      <strong>📈 확산 가능성</strong><br>
+      본 AI 활용 방식은 원천세 모듈에 한정되지 않으며, ERP 내 <strong>전자세금계산서, 급여, 연말정산, 회계결산</strong> 등 유사 복잡도의 타 모듈에도
+      동일한 프레임으로 적용 가능합니다. 조직 차원의 AI 활용 표준 프로세스로 정립할 경우 <strong>부서 전체 생산성 향상</strong>으로 이어질 수 있습니다.
+    </div>
+  </div>
+</div>
+<!-- ===== 6. CONCLUSION ===== -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <div class="section-title">결론 <span>Conclusion</span></div>
+  </div>
+  <div class="section-body">
+    <div class="conclusion-box">
+      <h3>기획팀의 AI, 숫자로 증명하다</h3>
+      <p>
+        ERP 원천세 서비스 기획 전 과정에서 AI를 도입한 결과, 기획 리드타임 <strong>68% 단축(31일→10일)</strong>,
+        요구사항 도출 완성도 <strong>+72%</strong>, 설계 누락 <strong>71% 감소</strong>, 개발팀 이관 정확도 <strong>62%→91%</strong>의
+        측정 가능한 성과를 달성하였습니다.<br><br>
+        AI는 기획자의 역할을 대체하는 것이 아니라, <em>반복적 수작업·초안 생성·구조화 작업을 위임</em>받아
+        기획자가 <strong>도메인 판단·검토·의사결정</strong>이라는 고부가가치 업무에 집중할 수 있도록 지원합니다.
+        이번 원천세 모듈 기획은 그 가능성을 구체적 수치로 검증한 첫 사례입니다.<br><br>
+        향후 조직 차원의 AI 기획 프로세스 표준화 및 타 모듈 확산을 통해 <strong>기획팀의 생산성·품질·협업 수준</strong>을
+        지속적으로 높여 나갈 것을 제안합니다.
+      </p>
+      <div class="conclusion-tags">
+        <span>⏱ 리드타임 68% 단축</span>
+        <span>📋 요구사항 +72%</span>
+        <span>🔧 설계 누락 71%↓</span>
+        <span>🖥 동적 프로토타입</span>
+        <span>🤝 개발 협업 정확도 향상</span>
+        <span>🚀 타 모듈 확산 가능</span>
+      </div>
+    </div>
+    <br>
+    <table>
+      <thead>
+        <tr><th>단계</th><th>Before</th><th>After</th><th>단축률</th><th>주요 AI 활용</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>요구사항 도출</td><td>3일</td><td>1일</td><td><span class="pct">67%↓</span></td><td>다각도 시나리오·요건 자동 검토</td></tr>
+        <tr><td>기획서 작성</td><td>10일</td><td>3일</td><td><span class="pct">70%↓</span></td><td>목차·기능·흐름 초안 자동 생성</td></tr>
+        <tr><td>화면 UI 설계</td><td>5일</td><td>2일</td><td><span class="pct">60%↓</span></td><td>동적 HTML 프로토타입 즉시 생성</td></tr>
+        <tr><td>설계서 작성</td><td>10일</td><td>3일</td><td><span class="pct">70%↓</span></td><td>버튼·기능·예외처리 설계 초안</td></tr>
+        <tr><td>DB 테이블 명세</td><td>3일</td><td>1일</td><td><span class="pct">67%↓</span></td><td>컬럼 명세 + DDL 자동 생성</td></tr>
+        <tr style="background:#f8f9ff;"><td><strong>합계</strong></td><td><strong>31일</strong></td><td><strong>10일</strong></td><td><strong class="pct">68%↓</strong></td><td><strong>전 단계 AI 통합 적용</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<p class="footnote">본 보고서는 ERP 원천세 서비스 기획팀의 실제 업무 데이터를 기반으로 작성되었습니다. ⓒ 2026 기획팀</p>
+</div>
+</body>
+</html>
