@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 기반 설계 자동화 검증 결과 보고 — 임원 보고용</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Malgun Gothic','맑은 고딕',Dotum,sans-serif;font-size:14px;color:#1a1a2e;background:#f5f6fa;line-height:1.7}
+a{color:#0052cc;text-decoration:none}
+p{margin:6px 0;line-height:1.75}
+ul,ol{padding-left:20px}
+li{line-height:1.9;margin-bottom:2px}
+.cover{background:linear-gradient(135deg,#0d1b4b 0%,#1a3a8a 50%,#0d4f8a 100%);color:#fff;padding:72px 80px;min-height:320px;display:flex;flex-direction:column;justify-content:center}
+.cover .pre-title{font-size:12px;letter-spacing:3px;text-transform:uppercase;opacity:.7;margin-bottom:14px}
+.cover h1{font-size:30px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px;line-height:1.3}
+.cover .subtitle{font-size:16px;opacity:.85;margin-bottom:36px;font-weight:400}
+.cover-meta{display:flex;gap:40px;font-size:12px;opacity:.75;border-top:1px solid rgba(255,255,255,.25);padding-top:22px;flex-wrap:wrap}
+.cover-meta span strong{display:block;font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px;opacity:.6}
+.cover .exec-summary{background:rgba(255,255,255,.12);border-left:4px solid rgba(255,255,255,.6);padding:16px 22px;border-radius:0 8px 8px 0;margin:28px 0;font-size:13px;line-height:1.9}
+.toc-section{background:#fff;margin:28px 60px;padding:28px 36px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.08);border-left:5px solid #1a3a8a}
+.toc-section h2{font-size:15px;color:#1a3a8a;margin-bottom:16px;font-weight:700}
+.toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 40px}
+.toc-item{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px dotted #dde3ec;font-size:13px}
+.toc-item a{color:#344563}
+.toc-item a:hover{color:#1a3a8a}
+.toc-cat{font-size:11px;color:#0052cc;font-weight:700;margin-top:14px;margin-bottom:4px;grid-column:1/-1;letter-spacing:.5px}
+.sec{margin:28px 60px}
+.sec-title{font-size:20px;font-weight:700;color:#0d1b4b;padding-bottom:10px;border-bottom:3px solid #1a3a8a;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.sec-title .num{background:#1a3a8a;color:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;flex-shrink:0}
+.sub-title{font-size:15px;font-weight:700;color:#172b4d;background:#e9f0fb;border-left:4px solid #0052cc;padding:8px 16px;border-radius:0 4px 4px 0;margin:20px 0 12px}
+.sub2{font-size:13px;font-weight:700;color:#344563;background:#f4f5f7;border-left:3px solid #97a0af;padding:6px 14px;border-radius:0 3px 3px 0;margin:14px 0 8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:10px 0}
+.card{background:#fff;border:1px solid #dfe1e6;border-radius:8px;padding:18px 20px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card-title{font-size:13px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.card.blue{border-top:3px solid #0052cc}.card.green{border-top:3px solid #006644}
+.card.purple{border-top:3px solid #403294}.card.red{border-top:3px solid #bf2600}
+.card.yellow{border-top:3px solid #974f0c}.card.teal{border-top:3px solid #008da6}
+.card.gray{border-top:3px solid #5e6c84}
+.bd{display:inline-block;padding:2px 9px;border-radius:10px;font-size:11px;font-weight:700;white-space:nowrap}
+.bd-blue{background:#deebff;color:#0052cc}.bd-green{background:#e3fcef;color:#006644}
+.bd-red{background:#ffebe6;color:#bf2600}.bd-yellow{background:#fffae6;color:#974f0c}
+.bd-purple{background:#eae6ff;color:#403294}.bd-gray{background:#f4f5f7;color:#5e6c84}
+.bd-teal{background:#e6fcff;color:#008da6}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+th{background:#1a3a8a;color:#fff;padding:9px 12px;text-align:left;font-weight:600}
+th.center{text-align:center}
+td{padding:8px 12px;border-bottom:1px solid #e5e7eb;vertical-align:top;line-height:1.55}
+tr:nth-child(even) td{background:#f8f9fd}
+tr:hover td{background:#eff6ff}
+td.center{text-align:center}
+.info{background:#f0f7ff;border:1px solid #b3d4ff;border-radius:6px;padding:12px 16px;margin:10px 0;font-size:13px}
+.warn{background:#fffae6;border:1px solid #ffe380;border-radius:6px;padding:12px 16px;margin:10px 0;font-size:13px}
+.tip{background:#e3fcef;border:1px solid #79e2a9;border-radius:6px;padding:12px 16px;margin:10px 0;font-size:13px}
+.err{background:#ffebe6;border:1px solid #ff8f73;border-radius:6px;padding:12px 16px;margin:10px 0;font-size:13px}
+.info b,.warn b,.tip b,.err b{display:block;margin-bottom:5px;font-size:13px}
+.test-card{background:#fff;border:1px solid #dfe1e6;border-radius:10px;overflow:hidden;margin:14px 0;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.test-card-header{padding:14px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.test-card-header.blue{background:linear-gradient(90deg,#0052cc,#1a6fc4)}
+.test-card-header.green{background:linear-gradient(90deg,#006644,#0d8a5f)}
+.test-card-header.purple{background:linear-gradient(90deg,#403294,#6554c0)}
+.test-card-header.red{background:linear-gradient(90deg,#bf2600,#de350b)}
+.test-card-header.teal{background:linear-gradient(90deg,#008da6,#00a3bf)}
+.test-card-header.yellow{background:linear-gradient(90deg,#974f0c,#d97706)}
+.test-card-header h3{color:#fff;font-size:15px;font-weight:700}
+.test-card-header .tag{background:rgba(255,255,255,.25);color:#fff;padding:2px 10px;border-radius:10px;font-size:11px;font-weight:600}
+.test-card-body{padding:18px 20px}
+.insight-item{background:#fff;border-radius:8px;padding:18px;border:1px solid #dfe1e6;position:relative;overflow:hidden}
+.insight-item::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+.insight-item.i1::before{background:#0052cc}.insight-item.i2::before{background:#006644}
+.insight-item.i3::before{background:#403294}.insight-item.i4::before{background:#974f0c}
+.insight-item.i5::before{background:#bf2600}
+.insight-item .i-icon{font-size:28px;margin-bottom:10px;display:block}
+.insight-item .i-title{font-size:14px;font-weight:700;color:#172b4d;margin-bottom:8px}
+.insight-item .i-body{font-size:12.5px;color:#344563;line-height:1.7}
+.strategy-item{background:#fff;border-radius:8px;padding:16px 20px;border-left:5px solid #1a3a8a;margin:10px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.strategy-item .s-num{color:#1a3a8a;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1px}
+.strategy-item .s-title{font-size:14px;font-weight:700;color:#172b4d;margin:4px 0 6px}
+.strategy-item .s-body{font-size:13px;color:#344563;line-height:1.7}
+.conclusion-box{background:linear-gradient(135deg,#0d1b4b,#1a3a8a);color:#fff;border-radius:12px;padding:36px 48px;margin:20px 0;text-align:center}
+.conclusion-box .c-quote{font-size:20px;font-weight:700;line-height:1.6;margin-bottom:14px}
+.conclusion-box .c-sub{font-size:13px;opacity:.8;line-height:1.8}
+.effort-section{background:#fff;border:1px solid #dfe1e6;border-radius:8px;padding:20px 24px;margin:12px 0}
+.effort-row{display:flex;align-items:center;gap:14px;margin:10px 0}
+.effort-label{min-width:200px;font-size:13px;font-weight:600;color:#172b4d}
+.effort-bar-track{flex:1;background:#e5e7eb;border-radius:20px;height:22px;overflow:hidden;display:flex}
+.effort-bar-after{height:100%;background:#0052cc;border-radius:20px 0 0 20px;display:flex;align-items:center;padding-left:10px;font-size:11px;font-weight:700;color:#fff}
+.effort-bar-saved{height:100%;background:#e3fcef;border-right:2px dashed #006644;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#006644}
+.effort-note{font-size:11px;color:#5e6c84;min-width:70px;text-align:right}
+.limit-box{background:#fff7ed;border:2px solid #f97316;border-radius:10px;padding:20px 24px;margin:16px 0}
+.limit-box .lb-title{font-size:15px;font-weight:700;color:#c2410c;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.limit-box .lb-body{font-size:13px;color:#431407;line-height:1.8}
+hr.div{border:none;border-top:1px solid #e5e7eb;margin:24px 0}
+.footer{background:#344563;color:#fff;padding:18px 60px;font-size:11px;display:flex;justify-content:space-between;align-items:center;margin-top:32px;opacity:.9}
+@media(max-width:900px){.cover{padding:40px 24px}.sec{margin:20px 24px}.toc-section{margin:20px 24px}.grid2{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.toc-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════ 커버 ═══════════════════════ -->
+<div class="cover" id="cover">
+  <div class="pre-title">Internal Report · ERP개발7Unit · 2026.05</div>
+  <h1>AI 기반 설계 자동화<br>검증 결과 보고</h1>
+  <div class="subtitle">— ERP 원천세 모듈 기준, AI 설계서 생성 실무 적용성 검증 —</div>
+  <div class="exec-summary">
+    <strong style="display:block;margin-bottom:6px;font-size:14px">📌 내용 요약 (Summary)</strong>
+    ERP 원천세 모듈 설계를 대상으로 AI를 활용한 <strong>UI/UX 기획 · 논리설계 · 물리설계 산출물 자동화</strong>를 검증했습니다.
+    서비스 기획서 단독, MCP(DB) 연동, 검증 로직 요청, 프로세스 흐름도 기반 등 5가지 방식으로 테스트하였으며,
+    <strong>프로세스 흐름도를 전달하고 작성한 설계서 산출물은 개발자와 의사소통이 가능한 수준의 완성도</strong>를 확인했습니다.
+    단독 기획서 기반은 설계 대체가 어려우며, 프로세스 흐름도 등 기초 정보가 있어야 효용성이 높습니다.
+  </div>
+  <div class="cover-meta">
+    <span><strong>작성 부서</strong>ERP개발7Unit</span>
+    <span><strong>보고 일자</strong>2026년 5월</span>
+    <span><strong>검증 대상</strong>ERP 원천세 모듈</span>
+    <span><strong>테스트 단계</strong>5단계 누적 검증</span>
+    <span><strong>문서 상태</strong>1차 검토용 (추가 수치 확보 예정)</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 목차 ═══════════════════════ -->
+<div class="toc-section">
+  <h2>📑 목 차</h2>
+  <div class="toc-grid">
+    <div class="toc-cat">■ 개요</div>
+    <div class="toc-item"><a href="#s1">1. 검증 개요</a></div>
+    <div class="toc-item"><a href="#s2">2. 검증 목적 및 배경</a></div>
+    <div class="toc-cat">■ 테스트 결과</div>
+    <div class="toc-item"><a href="#s3">3. 단계별 테스트 결과 분석 (5단계)</a></div>
+    <div class="toc-item"><a href="#s4">4. 설계서 버전별 품질 비교</a></div>
+    <div class="toc-cat">■ 분석 및 평가</div>
+    <div class="toc-item"><a href="#s5">5. 주요 인사이트</a></div>
+    <div class="toc-item"><a href="#s6">6. 종합 평가</a></div>
+    <div class="toc-cat">■ 전략 및 결론</div>
+    <div class="toc-item"><a href="#s7">7. 한계 및 보완 방향</a></div>
+    <div class="toc-item"><a href="#s8">8. 권장 적용 전략</a></div>
+    <div class="toc-item"><a href="#s9">9. 업무 공수 절감 전망</a></div>
+    <div class="toc-item"><a href="#s10">10. 결론</a></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 1장. 검증 개요 ═══════════════════════ -->
+<div class="sec" id="s1">
+  <div class="sec-title"><div class="num">1</div>검증 개요</div>
+  <div class="grid3">
+    <div class="card blue">
+      <div class="card-title">🎯 검증 목적</div>
+      <p style="font-size:13px">AI를 활용해 ERP 원천세 모듈의 <strong>기획(UI/UX) 및 설계(물리·논리) 산출물</strong>을 자동 생성하고, 개발자에게 전달 가능한 수준인지 단계별로 실무 검증</p>
+    </div>
+    <div class="card green">
+      <div class="card-title">📋 검증 범위</div>
+      <ul style="font-size:13px">
+        <li>원천징수이행상황신고서</li>
+        <li>지방소득세특별징수명세서</li>
+        <li>STEP 1~4 (알림→검증→AI분석→신고)</li>
+        <li>UI 기획, ERD, 테이블 명세, 검증 SQL</li>
+      </ul>
+    </div>
+    <div class="card purple">
+      <div class="card-title">🔬 테스트 단계 (5단계 누적)</div>
+      <ul style="font-size:13px">
+        <li>① 서비스 기획서 단독</li>
+        <li>② ①+MCP(DB) 연동</li>
+        <li>③ ②+검증 로직 명시</li>
+        <li>④ +프로세스 흐름도 (이행상황신고서)</li>
+        <li>⑤ +프로세스 흐름도 (지방소득세명세서)</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sub-title">검증 프로세스 개요</div>
+  <div style="display:flex;align-items:stretch;flex-wrap:wrap;gap:0;margin:12px 0;overflow-x:auto">
+    <div style="text-align:center;flex:1;min-width:120px"><div style="background:#1a3a8a;color:#fff;border-radius:8px;padding:10px 8px;font-size:12px;font-weight:700"><div style="font-size:10px;opacity:.7;margin-bottom:2px">INPUT</div>단계별 입력 자료<br>순차 제공</div></div>
+    <div style="color:#97a0af;font-size:22px;padding:0 6px;display:flex;align-items:center">→</div>
+    <div style="text-align:center;flex:1;min-width:120px"><div style="background:#0052cc;color:#fff;border-radius:8px;padding:10px 8px;font-size:12px;font-weight:700"><div style="font-size:10px;opacity:.7;margin-bottom:2px">AI PROCESS</div>Claude AI<br>설계서 자동 생성</div></div>
+    <div style="color:#97a0af;font-size:22px;padding:0 6px;display:flex;align-items:center">→</div>
+    <div style="text-align:center;flex:1;min-width:120px"><div style="background:#403294;color:#fff;border-radius:8px;padding:10px 8px;font-size:12px;font-weight:700"><div style="font-size:10px;opacity:.7;margin-bottom:2px">OUTPUT</div>UI 기획서<br>논리/물리 설계서</div></div>
+    <div style="color:#97a0af;font-size:22px;padding:0 6px;display:flex;align-items:center">→</div>
+    <div style="text-align:center;flex:1;min-width:120px"><div style="background:#006644;color:#fff;border-radius:8px;padding:10px 8px;font-size:12px;font-weight:700"><div style="font-size:10px;opacity:.7;margin-bottom:2px">EVALUATION</div>개발자 전달<br>가능 수준 평가</div></div>
+    <div style="color:#97a0af;font-size:22px;padding:0 6px;display:flex;align-items:center">→</div>
+    <div style="text-align:center;flex:1;min-width:120px"><div style="background:#974f0c;color:#fff;border-radius:8px;padding:10px 8px;font-size:12px;font-weight:700"><div style="font-size:10px;opacity:.7;margin-bottom:2px">INSIGHT</div>보완점 및<br>개선 방향 도출</div></div>
+  </div>
+  <div class="info">
+    <b>📌 평가 기준 — "개발자와 의사소통이 가능한 수준"이란?</b>
+    <p style="font-size:13px">설계서를 받은 개발자가 별도의 구두 설명 없이도 <strong>화면 구성, 데이터 처리 흐름, 테이블 구조</strong>를 이해하고 개발에 착수할 수 있는 수준을 의미합니다. 완성된 설계서가 아니더라도 <strong>커뮤니케이션의 기반 문서</strong>로 활용 가능한 수준이면 유의미한 산출물로 평가했습니다.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 2장. 목적 및 배경 ═══════════════════════ -->
+<div class="sec" id="s2">
+  <div class="sec-title"><div class="num">2</div>검증 목적 및 배경</div>
+  <div class="grid2">
+    <div>
+      <div class="sub-title">추진 배경</div>
+      <div class="warn">
+        <b>⚠️ 현행 설계 프로세스의 비효율</b>
+        <ul style="font-size:13px">
+          <li>원천세 신고는 <strong>매월 반복</strong>되는 고정 업무로, 신고 전 검증 및 오류 확인이 수작업 중심</li>
+          <li>설계서 작성 자체에도 상당한 시간 투입 — 분석가·개발자 양측 모두 병목 발생</li>
+          <li>설계 문서와 실제 DB 구조 간 <strong>불일치 빈번</strong> — 개발 착수 후 재확인 필요</li>
+          <li>검증 SQL 등 반복 로직을 매번 수작업으로 작성하는 비효율 존재</li>
+        </ul>
+      </div>
+      <div class="tip">
+        <b>✅ AI 도입 기대 효과</b>
+        <ul style="font-size:13px">
+          <li>프로세스 흐름도·테이블 명세 등 기초 자료로부터 설계서 <strong>초안 자동 생성</strong></li>
+          <li>반복 검증 로직(SQL, Rule 정의)의 자동화로 <strong>설계 공수 절감</strong></li>
+          <li>AI 지원 표준 포맷으로 설계서 품질의 <strong>일관성 확보</strong></li>
+          <li>개발자 전달 전 AI 사전 검증으로 <strong>피드백 사이클 단축</strong></li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="sub-title">검증 대상 서비스 — ERP 원천세 자동 신고</div>
+      <table>
+        <thead><tr><th>항목</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>서비스명</td><td>AI 원천세 자동 신고 통합 서비스</td></tr>
+          <tr><td>대상 신고서</td><td><span class="bd bd-blue">원천징수이행상황신고서</span> <span class="bd bd-green">지방소득세특별징수명세서</span></td></tr>
+          <tr><td>지원 단계</td><td>STEP 1 사전알림 / STEP 2 Rule 검증 / STEP 3 AI 위험분석 / STEP 4 신고 수행</td></tr>
+          <tr><td>핵심 기능</td><td>급여↔신고서 정합성 자동 검증, 이상탐지 항목 21+19개, 홈택스 자동 신고</td></tr>
+          <tr><td>관련 DB</td><td>HR_WITHREP_MST/DTL, HR_TAX_LTAX_MAT/DTL 등 20여 개 테이블</td></tr>
+          <tr><td>연계 외부망</td><td>국세청 홈택스, 위택스(지자체)</td></tr>
+        </tbody>
+      </table>
+      <div class="sub2">AI 생성 설계서 버전 이력</div>
+      <table>
+        <thead><tr><th>버전</th><th>입력 방식</th><th>주요 특징</th><th class="center">개발자 전달</th></tr></thead>
+        <tbody>
+          <tr><td><span class="bd bd-red">v1</span></td><td>서비스 기획서 단독</td><td>개념 수준 기능 설명, 구체적 로직 없음</td><td class="center"><span class="bd bd-red">✗ 불가</span></td></tr>
+          <tr><td><span class="bd bd-yellow">v2</span></td><td>v1 + MCP(DB) 연동</td><td>실측 컬럼 기반 DDL, FK 부재로 관계 추론 한계</td><td class="center"><span class="bd bd-yellow">△ 검토 필요</span></td></tr>
+          <tr><td><span class="bd bd-blue">v3</span></td><td>v2 + 검증 로직 명시</td><td>STEP 디렉션 및 검증 Rule 명시, SQL 상세화</td><td class="center"><span class="bd bd-yellow">△ 일부 가능</span></td></tr>
+          <tr style="background:#f0fff4"><td><span class="bd bd-green">v4</span></td><td>+프로세스 흐름도 (이행상황신고서)</td><td>병렬 처리 구조 반영, 전체 설계서 완성</td><td class="center"><span class="bd bd-green">✓ 가능</span></td></tr>
+          <tr style="background:#f0fff4"><td><span class="bd bd-green">v5</span></td><td>+프로세스 흐름도 (지방소득세명세서)</td><td>흐름도 제공 시 동일 수준 완성도 기대</td><td class="center"><span class="bd bd-green">✓ 기대</span></td></tr>
+        </tbody>
+      </table>
+      <div class="tip" style="margin-top:10px;font-size:12px">
+        <b>💡 핵심 결론</b> 프로세스 흐름도가 제공된 v4부터 개발자와 의사소통이 가능한 수준의 설계서가 생성되었습니다. <strong>v1~v3은 참고 수준</strong>이며, <strong>v4·v5만이 유의미한 산출물</strong>로 평가됩니다.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 3장. 단계별 테스트 결과 ═══════════════════════ -->
+<div class="sec" id="s3">
+  <div class="sec-title"><div class="num">3</div>단계별 테스트 결과 분석 (5단계)</div>
+  <div class="info">
+    <b>📌 테스트 방식 안내</b>
+    <p style="font-size:13px">입력 자료를 <strong>단계적으로 추가</strong>하면서 AI 산출물의 품질 변화를 추적했습니다. 각 단계는 이전 단계에 새로운 입력을 추가하는 <strong>누적 방식</strong>으로 진행되었습니다. 결론적으로 <strong>프로세스 흐름도가 포함된 v4·v5 단계부터 개발자와 의사소통이 가능한 유의미한 수준의 설계서</strong>가 생성되었습니다.</p>
+  </div>
+
+  <!-- v1 -->
+  <div class="test-card">
+    <div class="test-card-header red">
+      <h3>① v1 — 서비스 기획서 단독</h3>
+      <span class="tag">기획서만 입력</span>
+      <span class="tag" style="background:rgba(255,255,255,.4);color:#7f1d1d">★ 활용 어려움</span>
+    </div>
+    <div class="test-card-body">
+      <div class="grid2">
+        <div>
+          <div class="sub2">무엇을 제공했나?</div>
+          <p style="font-size:13px">서비스 기획서(기능 정의, 화면 흐름, 요구사항)만 제공. 테이블 구조나 DB 정보는 전혀 없는 상태입니다.</p>
+          <div class="sub2">어떤 결과가 나왔나?</div>
+          <ul style="font-size:13px">
+            <li>기능 설명 수준의 개념적 문서만 생성</li>
+            <li>구체적인 데이터 처리 로직 없음</li>
+            <li>컬럼명·검증 조건 등 개발에 필요한 정보 생성 불가</li>
+            <li>개발자가 받아도 구현에 착수할 수 없는 수준</li>
+          </ul>
+        </div>
+        <div>
+          <div class="sub2">평가</div>
+          <table>
+            <thead><tr><th>평가 항목</th><th class="center">결과</th></tr></thead>
+            <tbody>
+              <tr><td>로직 정확도</td><td class="center"><span class="bd bd-red">낮음</span></td></tr>
+              <tr><td>데이터 구조 반영</td><td class="center"><span class="bd bd-red">불가</span></td></tr>
+              <tr><td>개발자 전달 가능성</td><td class="center"><span class="bd bd-red">전달 불가</span></td></tr>
+            </tbody>
+          </table>
+          <div class="err" style="margin-top:12px">
+            <b>❗ 결론</b> 기획서는 <strong>"무엇을 만들 것인가"</strong>를 설명하지만, 설계에 필요한 <strong>"어떻게 처리할 것인가"</strong>는 데이터 구조와 처리 흐름이 반드시 함께 있어야 합니다.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- v2 -->
+  <div class="test-card">
+    <div class="test-card-header teal">
+      <h3>② v2 — MCP(DB) 연동 추가</h3>
+      <span class="tag">v1 + 개발 DB 실시간 연동 (테이블 명세 직접 제공과 동일 수준)</span>
+      <span class="tag" style="background:rgba(255,255,255,.4);color:#0d1b4b">★★★ 보완 필요</span>
+    </div>
+    <div class="test-card-body">
+      <div class="info" style="margin-bottom:12px;font-size:12px">
+        <b>📌 테이블 명세서 직접 제공 = MCP 연동</b> DB를 실시간 연결하는 방식(MCP)과 테이블 명세서를 엑셀로 직접 제공하는 방식은, AI 입장에서 얻는 정보의 질이 <strong>동일한 수준</strong>입니다. 입력 방식만 다를 뿐 결과 품질은 같습니다.
+      </div>
+      <div class="grid2">
+        <div>
+          <div class="sub2">무엇을 제공했나?</div>
+          <p style="font-size:13px">개발 DB에 직접 연결해 테이블 구조와 컬럼 정보를 AI가 실시간으로 조회할 수 있게 했습니다.</p>
+          <div class="sub2">어떤 결과가 나왔나?</div>
+          <ul style="font-size:13px">
+            <li>실제 컬럼명 기반의 테이블 정의서(DDL) 생성 가능</li>
+            <li>STEP 단위 처리 흐름 생성 가능</li>
+            <li><span class="bd bd-yellow">한계</span> DB에 관계(FK) 정보가 없어 테이블 간 연결 추론 어려움</li>
+            <li><span class="bd bd-yellow">한계</span> 업무 처리 흐름(프로세스)을 알 수 없어 전체 설계 구조 미흡</li>
+          </ul>
+        </div>
+        <div>
+          <div class="sub2">평가</div>
+          <table>
+            <thead><tr><th>평가 항목</th><th class="center">결과</th></tr></thead>
+            <tbody>
+              <tr><td>로직 정확도</td><td class="center"><span class="bd bd-blue">중간</span></td></tr>
+              <tr><td>데이터 구조 반영</td><td class="center"><span class="bd bd-blue">실측 기반</span></td></tr>
+              <tr><td>개발자 전달 가능성</td><td class="center"><span class="bd bd-yellow">검토 후 전달</span></td></tr>
+            </tbody>
+          </table>
+          <div class="warn" style="margin-top:12px">
+            <b>⚠️ 핵심 한계</b> AI가 테이블 목록과 컬럼은 알 수 있지만, <strong>어떤 순서로 어떻게 처리해야 하는지</strong>는 알 수 없습니다. 업무 처리 흐름(프로세스)이 없으면 설계서의 완성도에 한계가 있습니다.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- v3 -->
+  <div class="test-card">
+    <div class="test-card-header purple">
+      <h3>③ v3 — 검증 로직 명시 (주요 STEP 디렉션)</h3>
+      <span class="tag">v2 + 검증 Rule 목록 + STEP 방향 명시</span>
+      <span class="tag" style="background:rgba(255,255,255,.4);color:#0d1b4b">★★★★ 향상됨</span>
+    </div>
+    <div class="test-card-body">
+      <div class="grid2">
+        <div>
+          <div class="sub2">무엇을 제공했나?</div>
+          <p style="font-size:13px">v2에 더해, 검증해야 할 항목 목록(V001~V012, L01~L14)과 각 STEP에서 어떤 처리를 해야 하는지 방향을 직접 명시했습니다.</p>
+          <div class="sub2">어떤 결과가 나왔나?</div>
+          <ul style="font-size:13px">
+            <li>검증 항목별 기준 테이블·비교 테이블·컬럼 구조화</li>
+            <li>검증 SQL 20여 개 자동 생성</li>
+            <li>신규 테이블 DDL 자동 생성 (5개)</li>
+            <li>단, 전체 업무 흐름 구조는 명시한 범위에 한정</li>
+          </ul>
+        </div>
+        <div>
+          <div class="sub2">평가</div>
+          <table>
+            <thead><tr><th>평가 항목</th><th class="center">결과</th></tr></thead>
+            <tbody>
+              <tr><td>로직 정확도</td><td class="center"><span class="bd bd-green">높음</span></td></tr>
+              <tr><td>데이터 구조 반영</td><td class="center"><span class="bd bd-green">정확</span></td></tr>
+              <tr><td>개발자 전달 가능성</td><td class="center"><span class="bd bd-yellow">일부 가능</span></td></tr>
+            </tbody>
+          </table>
+          <div class="tip" style="margin-top:12px">
+            <b>✅ 인사이트</b> 사람이 "무엇을 검증하라"고 방향을 알려줄수록 AI 결과물 품질이 향상됨. 반복적인 검증 SQL 자동화에 높은 효과. 단, 전체 업무 흐름은 별도 제공이 필요합니다.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- v4 -->
+  <div class="test-card">
+    <div class="test-card-header green">
+      <h3>④ v4 — 프로세스 흐름도 추가 (원천징수이행상황신고서) ✅ 유의미</h3>
+      <span class="tag">v3 + 업무 프로세스 흐름도</span>
+      <span class="tag" style="background:rgba(255,255,255,.4);color:#0d1b4b">★★★★★ 개발자 전달 가능</span>
+    </div>
+    <div class="test-card-body">
+      <div class="grid2">
+        <div>
+          <div class="sub2">무엇을 제공했나?</div>
+          <p style="font-size:13px">원천징수이행상황신고서 처리에 대한 <strong>업무 프로세스 흐름도</strong>(각 단계별 입력·처리·출력 흐름)를 제공했습니다. AI가 "어떤 순서로, 어떤 조건에서, 어떤 처리를 하는가"를 이해할 수 있게 됩니다.</p>
+          <div class="sub2">어떤 결과가 나왔나?</div>
+          <ul style="font-size:13px">
+            <li>병렬 처리 구조(STEP 2-A/2-B, STEP 3-A/3-B) 정확하게 도출</li>
+            <li>실측 DB 컬럼 기반 검증 SQL 21+19개 항목 생성</li>
+            <li>UI 화면 구성, ERD, DDL, 검증 로직 통합된 완성도 높은 설계서</li>
+            <li><strong>개발자에게 전달해도 의사소통이 가능한 수준 확인</strong></li>
+          </ul>
+        </div>
+        <div>
+          <div class="sub2">평가</div>
+          <table>
+            <thead><tr><th>평가 항목</th><th class="center">결과</th></tr></thead>
+            <tbody>
+              <tr><td>로직 정확도</td><td class="center"><span class="bd bd-green">매우 높음</span></td></tr>
+              <tr><td>데이터 구조 반영</td><td class="center"><span class="bd bd-green">실측 기반</span></td></tr>
+              <tr><td>개발자 전달 가능성</td><td class="center"><span class="bd bd-green">✓ 가능</span></td></tr>
+            </tbody>
+          </table>
+          <div class="tip" style="margin-top:12px">
+            <b>✅ 핵심 결론 — 흐름도가 품질을 결정한다</b>
+            <strong>프로세스 흐름도를 제공한 순간 설계서 품질이 급격히 향상</strong>됩니다. AI는 흐름도를 통해 업무의 전체 맥락을 이해하고, 각 단계별로 필요한 화면·데이터·로직을 정확하게 생성할 수 있습니다.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- v5 -->
+  <div class="test-card">
+    <div class="test-card-header blue">
+      <h3>⑤ v5 — 프로세스 흐름도 추가 (지방소득세특별징수명세서) ✅ 유의미 기대</h3>
+      <span class="tag">v4 + 지방소득세 프로세스 흐름도</span>
+      <span class="tag" style="background:rgba(255,255,255,.4);color:#0d1b4b">★★★★★ 동일 수준 기대</span>
+    </div>
+    <div class="test-card-body">
+      <div class="grid2">
+        <div>
+          <div class="sub2">현황 및 배경</div>
+          <p style="font-size:13px">이번 검증에서 지방소득세특별징수명세서의 프로세스 흐름도는 제공되지 않아 해당 영역의 설계서는 생성되지 않았습니다. AI는 제공되지 않은 자료를 임의로 채우지 않았습니다 — 이는 신뢰성 측면에서 긍정적인 특성입니다.</p>
+          <div class="sub2">예상 결과</div>
+          <ul style="font-size:13px">
+            <li>v4와 동일한 방식으로 흐름도를 제공하면 <strong>동일 수준의 완성도 기대</strong></li>
+            <li>이미 v4에서 방식이 검증되었으므로 즉시 적용 가능</li>
+            <li>흐름도 작성 후 추가 검증 예정</li>
+          </ul>
+        </div>
+        <div>
+          <div class="sub2">예상 평가</div>
+          <table>
+            <thead><tr><th>평가 항목</th><th class="center">예상 결과</th></tr></thead>
+            <tbody>
+              <tr><td>로직 정확도</td><td class="center"><span class="bd bd-green">매우 높음 (예상)</span></td></tr>
+              <tr><td>데이터 구조 반영</td><td class="center"><span class="bd bd-green">실측 기반 (예상)</span></td></tr>
+              <tr><td>개발자 전달 가능성</td><td class="center"><span class="bd bd-green">✓ 가능 (예상)</span></td></tr>
+            </tbody>
+          </table>
+          <div class="info" style="margin-top:12px">
+            <b>📌 다음 단계</b> 지방소득세특별징수명세서의 프로세스 흐름도를 작성하여 v4와 동일한 방식으로 검증 예정입니다. 흐름도만 준비되면 즉시 적용 가능합니다.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 4장. 설계서 품질 비교 ═══════════════════════ -->
+<div class="sec" id="s4">
+  <div class="sec-title"><div class="num">4</div>설계서 버전별 품질 비교 분석</div>
+  <div class="warn">
+    <b>📌 핵심 결론 먼저</b>
+    <p style="font-size:13px">v1~v3은 <strong>참고 수준</strong>이며 개발자에게 전달하기 어렵습니다. <strong>프로세스 흐름도가 제공된 v4(이행상황신고서)부터 비로소 유의미한 산출물</strong>이 생성됩니다. v5(지방소득세)는 흐름도 제공 시 동일 수준이 기대됩니다.</p>
+  </div>
+  <table style="margin-top:14px">
+    <thead>
+      <tr>
+        <th>버전</th>
+        <th>입력 방식</th>
+        <th class="center">UI/UX<br>기획</th>
+        <th class="center">ERD<br>논리설계</th>
+        <th class="center">테이블<br>물리설계</th>
+        <th class="center">검증 SQL<br>로직</th>
+        <th class="center">개발자<br>전달성</th>
+        <th>평가</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="bd bd-red">v1</span> 기획서 단독</td>
+        <td>서비스 기획서만</td>
+        <td class="center">⭐⭐</td>
+        <td class="center">⭐</td>
+        <td class="center">⭐</td>
+        <td class="center">—</td>
+        <td class="center"><span class="bd bd-red">✗ 전달 불가</span></td>
+        <td>개념 수준, 설계 대체 불가</td>
+      </tr>
+      <tr>
+        <td><span class="bd bd-yellow">v2</span> MCP/DB 연동</td>
+        <td>v1 + DB 구조 연동</td>
+        <td class="center">⭐⭐⭐</td>
+        <td class="center">⭐⭐⭐</td>
+        <td class="center">⭐⭐⭐⭐</td>
+        <td class="center">⭐⭐</td>
+        <td class="center"><span class="bd bd-yellow">△ 검토 필요</span></td>
+        <td>실측 컬럼 기반, 흐름 파악 불가</td>
+      </tr>
+      <tr>
+        <td><span class="bd bd-blue">v3</span> 검증 로직 명시</td>
+        <td>v2 + STEP 디렉션</td>
+        <td class="center">⭐⭐⭐</td>
+        <td class="center">⭐⭐⭐</td>
+        <td class="center">⭐⭐⭐⭐</td>
+        <td class="center">⭐⭐⭐⭐</td>
+        <td class="center"><span class="bd bd-yellow">△ 일부 가능</span></td>
+        <td>검증 SQL 우수, 전체 구조 한계</td>
+      </tr>
+      <tr style="background:#f0fff4;font-weight:700">
+        <td><span class="bd bd-green">v4</span> 흐름도 (이행상황)</td>
+        <td>v3 + 프로세스 흐름도</td>
+        <td class="center">⭐⭐⭐⭐⭐</td>
+        <td class="center">⭐⭐⭐⭐⭐</td>
+        <td class="center">⭐⭐⭐⭐⭐</td>
+        <td class="center">⭐⭐⭐⭐⭐</td>
+        <td class="center"><span class="bd bd-green">✓ 가능</span></td>
+        <td>전체 최고 완성도 ✅ 유의미</td>
+      </tr>
+      <tr style="background:#f0fff4">
+        <td><span class="bd bd-green">v5</span> 흐름도 (지방소득세)</td>
+        <td>v4 + 지방소득세 흐름도</td>
+        <td class="center">⭐⭐⭐⭐⭐</td>
+        <td class="center">⭐⭐⭐⭐⭐</td>
+        <td class="center">⭐⭐⭐⭐⭐</td>
+        <td class="center">⭐⭐⭐⭐⭐</td>
+        <td class="center"><span class="bd bd-green">✓ 기대</span></td>
+        <td>흐름도 제공 시 동일 수준 기대 ✅</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="sub-title">버전별 발전 과정 — 무엇이 품질을 높였나?</div>
+  <div class="grid2">
+    <div>
+      <div class="sub2">품질 변화 요인 분석</div>
+      <table>
+        <thead><tr><th>추가된 입력</th><th>영향도</th><th>쉽게 말하면</th></tr></thead>
+        <tbody>
+          <tr><td>프로세스 흐름도</td><td class="center"><span class="bd bd-green">결정적</span></td><td>"어떤 순서로 처리하는지" AI가 이해</td></tr>
+          <tr><td>검증 Rule 명시</td><td class="center"><span class="bd bd-green">매우 높음</span></td><td>검증 방법을 알려주면 SQL 자동 생성</td></tr>
+          <tr><td>DB 구조 제공</td><td class="center"><span class="bd bd-blue">높음</span></td><td>실제 데이터 구조 기반 정확도 향상</td></tr>
+          <tr><td>서비스 기획서</td><td class="center"><span class="bd bd-red">낮음</span></td><td>"무엇을" 정의, "어떻게"는 제공 불가</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div class="sub2">버전별 발전 단계 시각화</div>
+      <div style="background:#fff;border:1px solid #dfe1e6;border-radius:8px;padding:16px">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="background:#ffebe6;border-radius:6px;padding:10px 14px;font-size:13px"><span class="bd bd-red" style="margin-right:8px">v1</span>개념 수준, 구현 불가 ✗</div>
+          <div style="text-align:center;color:#97a0af;font-size:12px">+ DB 구조 연동 ↓</div>
+          <div style="background:#fffae6;border-radius:6px;padding:10px 14px;font-size:13px"><span class="bd bd-yellow" style="margin-right:8px">v2</span>DB 구조 파악 가능, 흐름 미흡 △</div>
+          <div style="text-align:center;color:#97a0af;font-size:12px">+ 검증 로직 명시 ↓</div>
+          <div style="background:#deebff;border-radius:6px;padding:10px 14px;font-size:13px"><span class="bd bd-blue" style="margin-right:8px">v3</span>검증 SQL 우수, 전체 구조 한계 △</div>
+          <div style="text-align:center;color:#97a0af;font-size:12px">+ 프로세스 흐름도 ↓</div>
+          <div style="background:#e3fcef;border-radius:6px;padding:10px 14px;font-size:13px;font-weight:700"><span class="bd bd-green" style="margin-right:8px">v4·v5</span>개발자 전달 가능한 유의미한 수준 ✅</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 5장. 주요 인사이트 ═══════════════════════ -->
+<div class="sec" id="s5">
+  <div class="sec-title"><div class="num">5</div>주요 인사이트</div>
+
+  <!-- 업무 단계별 AI 활용도 - 핵심 인사이트 -->
+  <div class="sub-title">💡 업무 단계별 AI 활용도 — 기획과 설계는 다르다</div>
+  <div class="grid2" style="margin-bottom:16px">
+    <div class="card green">
+      <div class="card-title">🎨 화면 기획(UI/UX) 단계 — AI 활용도 높음</div>
+      <ul style="font-size:13px">
+        <li>"이런 기능이 필요하다"는 설명만으로도 AI가 <strong>화면 구성 초안을 빠르게 생성</strong></li>
+        <li>버튼 배치, 메뉴 구조, 입력 폼 등 <strong>화면 레이아웃 자동화에 효과적</strong></li>
+        <li>기획자가 아이디어를 빠르게 시각화하는 데 유리</li>
+        <li>반복 수정도 AI를 통해 즉시 반영 가능</li>
+      </ul>
+      <div class="tip" style="margin-top:10px;font-size:12px">
+        <b>✅ 결론</b> UI/UX 단계는 기획서만 있어도 AI 활용도가 높습니다. 화면 초안 작성 시간을 크게 단축할 수 있습니다.
+      </div>
+    </div>
+    <div class="card yellow">
+      <div class="card-title">⚙️ 설계(논리·물리 설계) 단계 — 기초 정보가 필수</div>
+      <ul style="font-size:13px">
+        <li>데이터가 어떻게 저장되고 처리되는지 <strong>프로세스 흐름도 등 기초 정보가 없으면 AI도 추측에 의존</strong></li>
+        <li>추측 기반 설계는 실제 업무와 맞지 않을 수 있어 신뢰도 저하</li>
+        <li>DB 구조, 처리 흐름, 검증 조건 등 <strong>구체적인 정보가 제공될수록 품질 향상</strong></li>
+        <li>프로세스 흐름도 제공 시 설계 품질이 결정적으로 향상됨 (v4 검증)</li>
+      </ul>
+      <div class="warn" style="margin-top:10px;font-size:12px">
+        <b>⚠️ 결론</b> 설계 단계에서는 프로세스 흐름도 등 기초 정보가 반드시 선행되어야 AI 활용 효과가 극대화됩니다.
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-bottom:16px">
+    <div class="insight-item i1">
+      <span class="i-icon">📄</span>
+      <div class="i-title">텍스트 자료 vs 이미지 자료 — 인식률 차이 큼</div>
+      <div class="i-body">
+        <table style="font-size:12px;margin:6px 0">
+          <thead><tr><th>자료 형태</th><th class="center">인식률</th><th>권장</th></tr></thead>
+          <tbody>
+            <tr><td>텍스트 (표, 엑셀, 문서)</td><td class="center"><span class="bd bd-green">높음 ✅</span></td><td>적극 활용</td></tr>
+            <tr><td>이미지 (스크린샷, 사진)</td><td class="center"><span class="bd bd-red">낮음 ❌</span></td><td>최소화</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:12px;margin-top:8px">👉 <strong>문서는 반드시 텍스트 기반으로 제공</strong>해야 AI 활용 효과가 납니다. 이미지 형태 문서는 텍스트로 전환 후 제공이 필요합니다.</p>
+      </div>
+    </div>
+    <div class="insight-item i2">
+      <span class="i-icon">🌐</span>
+      <div class="i-title">표준 문서(Wiki URL) 활용 효과</div>
+      <div class="i-body">
+        <p>회사 내부 표준 설계서 URL을 제공하면, AI가 <strong>구조 및 포맷을 상당 수준 재현</strong>합니다.</p>
+        <div class="tip" style="margin-top:8px;font-size:12px">
+          <b>✅ 확인된 효과</b>
+          <ul>
+            <li>표준 테이블 명세 포맷 자동 적용</li>
+            <li>기존 설계서 스타일(항목 순서, 형식) 학습·재현</li>
+            <li>회사 표준 문서 체계와의 일관성 확보</li>
+          </ul>
+        </div>
+        <p style="font-size:12px;margin-top:8px">👉 표준 설계서 위키 URL을 프롬프트에 포함하는 것만으로 <strong>포맷 일관성이 크게 향상</strong>됩니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="insight-item i3">
+      <span class="i-icon">🔗</span>
+      <div class="i-title">FK 미사용 DB 구조의 한계</div>
+      <div class="i-body">
+        <p>현재 DB는 테이블 간 관계(FK)를 명시하지 않는 방식. 이로 인해 AI가 <strong>테이블 간 연결 관계를 추론하는 데 한계</strong>가 발생합니다.</p>
+        <p style="font-size:12px;margin-top:8px">👉 쉽게 말하면: 부서 테이블과 직원 테이블이 연결되어 있다는 정보가 없으면, AI가 이 두 테이블을 연결해서 설계해야 할 때 오류가 생길 수 있습니다.</p>
+        <div class="warn" style="margin-top:8px;font-size:12px">
+          <b>⚠️ 개선 방향</b> DB 구조에 관계 정보 추가, 또는 업무 흐름도를 통해 AI에게 맥락 제공.
+        </div>
+      </div>
+    </div>
+    <div class="insight-item i4">
+      <span class="i-icon">🔄</span>
+      <div class="i-title">반복 설계 작업의 자동화 가능성</div>
+      <div class="i-body">
+        <p>원천세 신고처럼 <strong>매월 반복되는 패턴의 업무</strong>에서 AI의 효과가 두드러집니다. 정해진 검증 Rule이 있고 테이블 구조가 안정적일수록 자동화 효율이 높아집니다.</p>
+        <div class="tip" style="margin-top:8px;font-size:12px">
+          <b>✅ 확장 가능 영역</b>
+          <ul>
+            <li>급여 정산, 연말정산 등 유사 반복 업무</li>
+            <li>Rule 기반 검증이 핵심인 업무</li>
+            <li>월별/분기별 반복 패턴 업무</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 6장. 종합 평가 ═══════════════════════ -->
+<div class="sec" id="s6">
+  <div class="sec-title"><div class="num">6</div>종합 평가</div>
+  <div class="tip" style="margin-bottom:14px">
+    <b>💡 핵심 평가 요약</b>
+    <p style="font-size:13px"><strong>프로세스 흐름도 기반(v4·v5)만이 개발자에게 전달 가능한 유의미한 산출물</strong>을 생성합니다. v1~v3은 설계서의 초안 또는 참고 자료 수준이며, 단독으로 개발 착수의 기반 문서로 활용하기는 어렵습니다.</p>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>단계</th>
+        <th>입력 방식</th>
+        <th class="center">활용도</th>
+        <th>유의미한 산출물 여부</th>
+        <th>비고</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="bd bd-red">v1</span> 기획서 단독</td>
+        <td>서비스 기획서만</td>
+        <td class="center">⭐</td>
+        <td><span class="bd bd-red">✗ 유의미하지 않음</span></td>
+        <td>개념 설명 수준, 설계 대체 불가</td>
+      </tr>
+      <tr>
+        <td><span class="bd bd-yellow">v2</span> MCP/DB 연동</td>
+        <td>기획서 + DB 구조</td>
+        <td class="center">⭐⭐⭐</td>
+        <td><span class="bd bd-yellow">△ 참고 수준</span></td>
+        <td>테이블명세 직접 제공과 동일 수준</td>
+      </tr>
+      <tr>
+        <td><span class="bd bd-blue">v3</span> 검증 로직 명시</td>
+        <td>v2 + STEP 디렉션</td>
+        <td class="center">⭐⭐⭐⭐</td>
+        <td><span class="bd bd-yellow">△ 부분 활용 가능</span></td>
+        <td>검증 SQL에 특화, 전체 설계 한계</td>
+      </tr>
+      <tr style="background:#f0fff4;font-weight:700">
+        <td><span class="bd bd-green">v4</span> 흐름도+이행상황</td>
+        <td>v3 + 프로세스 흐름도</td>
+        <td class="center">⭐⭐⭐⭐⭐</td>
+        <td><span class="bd bd-green">✓ 유의미한 산출물</span></td>
+        <td>개발자 전달 가능, 의사소통 가능</td>
+      </tr>
+      <tr style="background:#f0fff4">
+        <td><span class="bd bd-green">v5</span> 흐름도+지방소득세</td>
+        <td>v4 + 지방소득세 흐름도</td>
+        <td class="center">⭐⭐⭐⭐⭐</td>
+        <td><span class="bd bd-green">✓ 유의미 기대</span></td>
+        <td>흐름도 제공 시 동일 수준 기대</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card green">
+      <div class="card-title">✅ AI로 가능한 영역</div>
+      <ul style="font-size:13px">
+        <li><strong>화면(UI/UX) 기획</strong> — 기능 설명만으로 화면 초안 자동 생성</li>
+        <li><strong>프로세스 흐름도 기반 설계서</strong> — 흐름도 제공 시 전체 설계 자동화</li>
+        <li><strong>검증 SQL 대량 생성</strong> — 반복 검증 로직 자동화</li>
+        <li><strong>테이블 정의서</strong> — DB 구조 기반 자동 생성</li>
+      </ul>
+    </div>
+    <div class="card red">
+      <div class="card-title">❗ AI만으로는 부족한 영역</div>
+      <ul style="font-size:13px">
+        <li><strong>기획서 단독 설계</strong> — 기초 정보 없이는 추측 기반 설계</li>
+        <li><strong>이미지 기반 입력</strong> — 스크린샷, 이미지 다이어그램 인식률 낮음</li>
+        <li><strong>관계 정보 없는 DB 구조</strong> — 테이블 간 연결 관계 추론 한계</li>
+        <li><strong>세무 법령 등 전문 판단</strong> — 최신 규정 해석은 전문가 검토 필수</li>
+        <li><strong>설계 의사결정</strong> — 방향 선택과 최종 판단은 사람이 담당</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 7장. 한계 및 보완 방향 ═══════════════════════ -->
+<div class="sec" id="s7">
+  <div class="sec-title"><div class="num">7</div>한계 및 보완 방향</div>
+  <table>
+    <thead>
+      <tr>
+        <th>한계 유형</th>
+        <th>현황 및 문제 (쉽게 말하면)</th>
+        <th>보완 방향</th>
+        <th class="center">우선순위</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>① 프로세스 흐름도 미작성 메뉴</strong></td>
+        <td>흐름도가 없는 메뉴는 처음부터 새로 작성해야 하며, 이 자체가 상당한 공수 투입을 필요로 함. 즉, AI 활용 이전에 <strong>기초 자료 준비 단계가 선행</strong>되어야 함</td>
+        <td>신규 기능 개발 시 프로세스 흐름도를 표준 산출물로 정착. 기존 메뉴도 우선순위 기반으로 단계적 작성</td>
+        <td class="center"><span class="bd bd-red">높음</span></td>
+      </tr>
+      <tr>
+        <td><strong>② 개발 소스코드 연동 불가</strong><br><span style="font-size:11px;color:#5e6c84">(컨텍스트 윈도우 한계)</span></td>
+        <td>기존 개발 소스코드를 AI에게 직접 제공하면 더 정확한 설계서 생성이 가능하지만, <strong>AI가 한 번에 처리할 수 있는 정보량(컨텍스트 윈도우)에 물리적 한계</strong>가 있어 대용량 소스코드를 한 번에 전달하는 것이 현실적으로 불가능. 쉽게 말해, AI에게 "수천 페이지 분량의 코드를 한 번에 읽어라"고 할 수 없는 구조적 제약임</td>
+        <td>현 시점에서는 프로세스 흐름도 방식으로 대체. 향후 AI 기술 발전(컨텍스트 윈도우 확장)에 따라 재검토. 부분적으로 필요한 파일만 선별 제공하는 방식 병행 검토</td>
+        <td class="center"><span class="bd bd-yellow">모니터링</span></td>
+      </tr>
+      <tr>
+        <td><strong>③ DB 관계 정보(FK) 미사용</strong></td>
+        <td>테이블들이 어떻게 연결되어 있는지 정보가 DB에 명시되지 않아, AI가 테이블 간 관계를 추론하는 데 한계 발생. JOIN 조건 오류 가능성 증가</td>
+        <td>주요 업무 테이블에 논리적 관계 주석 추가 또는 별도 관계도(ERD) 문서 AI에 제공</td>
+        <td class="center"><span class="bd bd-red">높음</span></td>
+      </tr>
+      <tr>
+        <td><strong>④ 이미지 형태 문서 다수</strong></td>
+        <td>기존 업무 문서 중 이미지(스크린샷) 비중이 높아 AI 처리 효율 저하</td>
+        <td>신규 문서는 텍스트 기반 표준 채택. 기존 이미지 문서는 단계적으로 텍스트 전환</td>
+        <td class="center"><span class="bd bd-yellow">중간</span></td>
+      </tr>
+      <tr>
+        <td><strong>⑤ 정량적 측정 데이터 미확보</strong></td>
+        <td>현재 테스트 단계 — 공수 절감 수치 등 정확한 측정 데이터 미확보</td>
+        <td>파일럿 프로젝트 적용 후 Before/After 공수 측정 체계 수립</td>
+        <td class="center"><span class="bd bd-blue">진행 중</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- 컨텍스트 윈도우 제약 상세 설명 -->
+  <div class="limit-box">
+    <div class="lb-title">🚧 주요 기술적 제약 — 소스코드 연동이 어려운 이유</div>
+    <div class="lb-body">
+      <div class="grid2">
+        <div>
+          <p><strong>원하는 것:</strong> 기존 개발 소스코드를 AI에게 직접 제공 → 더 정확하고 실제 코드와 일치하는 설계서 생성</p>
+          <br>
+          <p><strong>현실적 제약:</strong> AI가 한 번에 읽고 처리할 수 있는 정보량(<em>컨텍스트 윈도우</em>)에는 물리적 한계가 있습니다.</p>
+          <br>
+          <p>📚 <strong>비유로 이해하기:</strong> AI에게 문서를 줄 때, 책 전체를 한꺼번에 보여줄 수 없고 몇 페이지만 보여줄 수 있는 것과 같습니다. 수천 페이지 분량의 개발 소스코드를 한 번에 AI에게 제공하는 것은 현재 기술로 불가능합니다.</p>
+        </div>
+        <div>
+          <table>
+            <thead><tr><th>구분</th><th>현황</th></tr></thead>
+            <tbody>
+              <tr><td>개발 소스코드 규모</td><td>수만~수십만 줄 (수백 페이지 이상)</td></tr>
+              <tr><td>AI 처리 한계</td><td>한 번에 처리 가능한 양에 물리적 제한 존재</td></tr>
+              <tr><td>현재 대안</td><td>프로세스 흐름도 제공 방식으로 대체 (v4 검증 완료)</td></tr>
+              <tr><td>향후 전망</td><td>AI 기술 발전에 따라 처리 가능 용량 확대 예상</td></tr>
+            </tbody>
+          </table>
+          <div class="warn" style="margin-top:10px;font-size:12px">
+            <b>⚠️ 현재 방향</b> 소스코드 연동 대신 <strong>프로세스 흐름도 제공 방식</strong>이 현실적 대안. v4에서 효과가 검증되었으므로 이 방식으로 확대 적용 권장.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-title">환경 개선 시 기대 효과 — "이런 조건이 갖춰지면 더 좋은 결과물"</div>
+  <div class="grid3">
+    <div class="card blue">
+      <div class="card-title">📋 프로세스 흐름도 표준화</div>
+      <ul style="font-size:13px">
+        <li>신규 기능 개발 시 흐름도 필수 작성</li>
+        <li>표준 양식 정의로 작성 공수 최소화</li>
+        <li>기존 주요 메뉴 흐름도 단계적 정비</li>
+      </ul>
+      <div class="tip" style="margin-top:10px;font-size:12px">v4 수준의 설계서를 모든 메뉴에서 생성 가능</div>
+    </div>
+    <div class="card green">
+      <div class="card-title">🗄️ DB 관계 정보 개선</div>
+      <ul style="font-size:13px">
+        <li>주요 테이블 간 관계 정보 명시</li>
+        <li>테이블 코멘트·컬럼 설명 표준화</li>
+        <li>MCP 연동 시 정확도 향상</li>
+      </ul>
+      <div class="tip" style="margin-top:10px;font-size:12px">MCP 연동 품질 ★★★ → ★★★★★ 향상 예상</div>
+    </div>
+    <div class="card purple">
+      <div class="card-title">📐 표준 입력 체계 구축</div>
+      <ul style="font-size:13px">
+        <li>AI 전용 테이블 명세 템플릿</li>
+        <li>프로세스 흐름도 표준 양식</li>
+        <li>검증 Rule 목록 표준 포맷</li>
+      </ul>
+      <div class="tip" style="margin-top:10px;font-size:12px">담당자와 무관하게 일관된 품질의 설계서 생성</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 8장. 권장 적용 전략 ═══════════════════════ -->
+<div class="sec" id="s8">
+  <div class="sec-title"><div class="num">8</div>권장 적용 전략</div>
+  <div class="strategy-item">
+    <div class="s-num">전략 1 — 즉시 적용 가능</div>
+    <div class="s-title">프로세스 흐름도 작성 체계 구축</div>
+    <div class="s-body">
+      v4 검증을 통해 <strong>프로세스 흐름도가 AI 설계서 품질의 핵심</strong>임이 확인되었습니다. 신규 기능 개발 시 흐름도를 표준 산출물로 정착시킵니다.<br><br>
+      <strong>①</strong> 신규 개발 기능: 작성 시점부터 프로세스 흐름도 필수 작성<br>
+      <strong>②</strong> 기존 주요 메뉴: 사용 빈도·복잡도 기준 우선순위 선정 후 단계적 정비<br>
+      <strong>③</strong> 표준 양식 정의: 작성 공수를 최소화하는 간소화된 흐름도 양식 제공<br><br>
+      <span class="bd bd-green">기대 효과</span> 프로세스 흐름도가 있는 메뉴 전반에 v4 수준의 AI 설계서 자동 생성 가능
+    </div>
+  </div>
+  <div class="strategy-item">
+    <div class="s-num">전략 2 — 즉시 적용 가능</div>
+    <div class="s-title">표준 입력 구조 정의 및 배포</div>
+    <div class="s-body">
+      AI 설계서 생성을 위한 <strong>표준 입력 템플릿 3종</strong>을 정의하고 팀 내 배포합니다.<br><br>
+      <strong>① 프로세스 흐름도 표준 양식</strong> — STEP별 입력/처리/출력, 관련 테이블, 처리 조건 포함<br>
+      <strong>② 테이블 명세서 표준 양식</strong> — 컬럼명, 타입, Null 여부, PK, 설명 포함<br>
+      <strong>③ 검증 Rule 목록 표준 양식</strong> — Rule 코드, 기준 테이블, 비교 테이블, 오류 조건 포함<br><br>
+      <span class="bd bd-green">기대 효과</span> 담당자 간 산출물 품질 편차 최소화, AI 응답 품질 예측 가능성 향상
+    </div>
+  </div>
+  <div class="strategy-item">
+    <div class="s-num">전략 3 — 단계적 전환</div>
+    <div class="s-title">텍스트 기반 문서화 체계 전환</div>
+    <div class="s-body">
+      이미지 중심의 기존 업무 문서를 텍스트 기반으로 전환합니다.<br><br>
+      <strong>신규 문서:</strong> 작성 시점부터 마크다운·HTML·엑셀 텍스트 형식 채택<br>
+      <strong>기존 문서:</strong> 자주 활용되는 설계 문서부터 우선순위를 두고 단계적 변환<br><br>
+      <span class="bd bd-blue">실행 로드맵</span> 1단계(3개월): 표준 채택 → 2단계(6개월): 신규 문서 전환 → 3단계(1년): 기존 문서 변환
+    </div>
+  </div>
+  <div class="strategy-item">
+    <div class="s-num">전략 4 — 중기 과제</div>
+    <div class="s-title">DB 구조 개선 및 지속 관리 체계 수립</div>
+    <div class="s-body">
+      <strong>DB 개선:</strong> 주요 업무 테이블에 관계 정보 추가 또는 별도 관계도(ERD) 문서 AI 제공 체계 구축<br>
+      <strong>활용 가이드:</strong> AI 설계서 생성 방법, 검증 포인트, 개발자 전달 전 체크리스트 문서화<br>
+      <strong>품질 측정:</strong> AI 생성 설계서 vs 기존 설계서 품질 비교 지표 수립<br>
+      <strong>적용 확대:</strong> 원천세 모듈 → 급여·인사·연말정산 등 유사 업무로 단계적 확대<br><br>
+      <span class="bd bd-purple">장기 목표</span> AI 설계 자동화를 ERP 개발 프로세스의 표준 단계로 정착
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════ 9장. 업무 공수 절감 전망 ═══════════════════════ -->
+<div class="sec" id="s9">
+  <div class="sec-title"><div class="num">9</div>업무 공수 절감 전망</div>
+  <div class="warn">
+    <b>⚠️ 안내 — 현재 테스트 단계</b>
+    본 검증은 실제 프로젝트 적용 이전 단계로, <strong>정확한 공수 절감 수치는 아직 측정 중</strong>입니다. 아래 내용은 현재까지의 경험을 바탕으로 한 예비적 관측이며, 향후 파일럿 프로젝트 적용 후 정확한 수치를 보고드릴 예정입니다.
+  </div>
+
+  <div class="sub-title">AI 도입으로 절감이 예상되는 주요 업무 영역</div>
+  <table>
+    <thead>
+      <tr>
+        <th>업무 영역</th>
+        <th>현행 방식</th>
+        <th>AI 적용 후</th>
+        <th class="center">절감 예상</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>프로세스 흐름도 기반 설계서</strong></td>
+        <td>분석가 수작업으로 전체 설계서 작성</td>
+        <td>흐름도 준비 → AI가 전체 설계서 자동 생성</td>
+        <td class="center"><span class="bd bd-green">대폭 절감</span></td>
+      </tr>
+      <tr>
+        <td><strong>화면(UI/UX) 기획 초안</strong></td>
+        <td>기획자·분석가 협업으로 초안 작성 수 시간 소요</td>
+        <td>기능 설명 → AI가 HTML 기반 목업 즉시 생성</td>
+        <td class="center"><span class="bd bd-green">상당 절감</span></td>
+      </tr>
+      <tr>
+        <td><strong>검증 SQL 작성</strong></td>
+        <td>Rule 1개당 30분~1시간, 수작업</td>
+        <td>Rule 목록 제공 → 전체 SQL 일괄 생성</td>
+        <td class="center"><span class="bd bd-green">대폭 절감</span></td>
+      </tr>
+      <tr>
+        <td><strong>설계서 포맷 통일</strong></td>
+        <td>담당자마다 다른 형식으로 추가 공수 발생</td>
+        <td>표준 템플릿 + AI로 형식 자동 통일</td>
+        <td class="center"><span class="bd bd-blue">일부 절감</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="grid2" style="margin-top:14px">
+    <div class="card blue">
+      <div class="card-title">📈 현재까지 관측된 긍정적 효과</div>
+      <ul style="font-size:13px">
+        <li>프로세스 흐름도 기반 전체 설계서 생성: <strong>수일 → 단일 세션</strong>으로 단축 경험</li>
+        <li>검증 Rule 20여 개 SQL: 하루 이상 작업을 <strong>수십 분</strong>으로 처리</li>
+        <li>화면 목업 초안: <strong>즉시 생성</strong>, 검토·수정 위주로 업무 전환</li>
+        <li>분석가가 설계 판단과 품질 검토에 집중할 수 있는 시간 확보</li>
+      </ul>
+    </div>
+    <div class="card yellow">
+      <div class="card-title">⚠️ 주의사항 및 전제 조건</div>
+      <ul style="font-size:13px">
+        <li>AI 생성 결과물의 <strong>도메인 전문가 검토는 필수</strong> — AI가 설계를 대체하지 않음</li>
+        <li>프로세스 흐름도 등 <strong>기초 자료 준비가 선행</strong>되어야 효과 발생</li>
+        <li>흐름도가 없는 신규 메뉴는 <strong>흐름도 작성 자체가 공수</strong>임을 감안 필요</li>
+        <li>현재 수치는 초기 테스트 기반 — <strong>공식 측정 후 업데이트 예정</strong></li>
+      </ul>
+    </div>
+  </div>
+  <div class="info" style="margin-top:14px">
+    <b>📌 향후 계획</b> 실제 프로젝트에 AI 설계 자동화를 파일럿 적용하여 <strong>Before/After 공수 측정 데이터를 수집</strong>하고, 다음 보고 시 정확한 절감율을 포함한 업데이트 보고를 드릴 예정입니다.
+  </div>
+</div>
+
+<!-- ═══════════════════════ 10장. 결론 ═══════════════════════ -->
+<div class="sec" id="s10">
+  <div class="sec-title"><div class="num">10</div>결론</div>
+  <div class="conclusion-box">
+    <div class="c-quote">
+      "AI는 설계를 '대체'하기보다,<br>프로세스 흐름도 등 기초 정보를 바탕으로<br>설계서를 '고속 자동화'하는 도구입니다."
+    </div>
+    <div class="c-sub">
+      ERP 원천세 모듈 설계 자동화 검증을 통해, <strong>프로세스 흐름도가 제공된 경우</strong> 개발자와 의사소통이 가능한 수준의 설계서를 생성할 수 있음을 확인했습니다.<br><br>
+      AI는 설계자의 판단을 대체하는 것이 아니라, <strong>반복적이고 정형화된 설계 작업을 빠르게 처리</strong>하여<br>
+      분석가·개발자가 더 높은 가치의 의사결정과 품질 검토에 집중할 수 있게 돕는 도구입니다.
+    </div>
+  </div>
+
+  <!-- 현재 한계 및 해결 과제 -->
+  <div class="sub-title">🚧 현재 한계 및 해결 과제</div>
+  <div class="grid2" style="margin-bottom:16px">
+    <div class="limit-box">
+      <div class="lb-title">⚠️ 흐름도 없는 메뉴의 진입 장벽</div>
+      <div class="lb-body">
+        <p>이번 검증에서 <strong>프로세스 흐름도가 가장 중요한 입력 자료</strong>임을 확인했습니다.</p>
+        <br>
+        <p>그러나 현재 <strong>프로세스 흐름도가 작성되지 않은 메뉴</strong>가 다수 존재합니다. 이러한 메뉴에 AI를 적용하려면, <strong>흐름도를 처음부터 새로 작성</strong>해야 하는 공수가 먼저 투입되어야 합니다.</p>
+        <br>
+        <p>즉, AI 도입의 효과를 누리기 전에 <strong>"흐름도 작성"이라는 사전 준비 작업</strong>이 필요합니다. 이를 고려한 단계적 추진 계획이 필요합니다.</p>
+      </div>
+    </div>
+    <div class="limit-box">
+      <div class="lb-title">🔒 개발 소스코드 연동의 기술적 한계</div>
+      <div class="lb-body">
+        <p>이상적으로는 기존 개발 소스코드(프로그램 코드)를 AI에게 직접 제공하면 더 정확한 설계서를 생성할 수 있습니다.</p>
+        <br>
+        <p>그러나 <strong>AI가 한 번에 처리할 수 있는 정보량(컨텍스트 윈도우)에 물리적 한계</strong>가 있어, 수만~수십만 줄에 달하는 개발 소스코드 전체를 AI에게 한 번에 전달하는 것은 <strong>현재 기술로 불가능</strong>합니다.</p>
+        <br>
+        <p>📚 비유: 수천 페이지 분량의 책을 AI에게 한 번에 보여줄 수 없는 것과 같습니다.</p>
+        <br>
+        <p><strong>현재 대안:</strong> 프로세스 흐름도 방식으로 대체 (v4에서 효과 검증 완료). 향후 AI 기술 발전에 따라 재검토 예정.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <div class="sub-title">다음 단계 — 실행 계획</div>
+      <table>
+        <thead><tr><th>단계</th><th>내용</th><th class="center">시기</th></tr></thead>
+        <tbody>
+          <tr><td><span class="bd bd-green">즉시</span></td><td>표준 입력 템플릿 3종 정의 및 팀 내 배포</td><td class="center">2026.05 ~ 06</td></tr>
+          <tr><td><span class="bd bd-green">즉시</span></td><td>지방소득세 프로세스 흐름도 작성 및 v5 검증</td><td class="center">2026.05 ~ 06</td></tr>
+          <tr><td><span class="bd bd-blue">단기</span></td><td>파일럿 프로젝트 선정 및 공수 측정 체계 수립</td><td class="center">2026.06 ~ 07</td></tr>
+          <tr><td><span class="bd bd-blue">단기</span></td><td>텍스트 기반 문서화 표준 채택 (신규 문서부터)</td><td class="center">2026.06 이후</td></tr>
+          <tr><td><span class="bd bd-yellow">중기</span></td><td>기존 주요 메뉴 프로세스 흐름도 단계적 작성</td><td class="center">2026.하반기</td></tr>
+          <tr><td><span class="bd bd-purple">장기</span></td><td>공수 절감 정량 측정 후 2차 임원 보고</td><td class="center">2026.4분기</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div class="sub-title">핵심 메시지 요약</div>
+      <div class="card green" style="margin-bottom:10px">
+        <div class="card-title">🚀 할 수 있는 것 (프로세스 흐름도 있을 때)</div>
+        <ul style="font-size:13px">
+          <li>업무 흐름도 → STEP별 기능 설계서 자동화</li>
+          <li>화면(UI/UX) 초안 → 즉시 생성</li>
+          <li>검증 SQL 수십 개 → 단일 세션으로 처리</li>
+          <li>테이블 정의서, ERD → 자동 생성</li>
+        </ul>
+      </div>
+      <div class="card red">
+        <div class="card-title">🚫 현재 한계 (사람이 담당 또는 추가 준비 필요)</div>
+        <ul style="font-size:13px">
+          <li>흐름도 미작성 메뉴 → 흐름도 작성 공수 필요</li>
+          <li>대용량 소스코드 연동 → 컨텍스트 한계로 불가</li>
+          <li>세무 법령 해석 등 전문 판단 → 전문가 담당</li>
+          <li>설계 방향 결정 및 최종 품질 검증 → 사람이 담당</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="footer">
+  <span>AI 기반 설계 자동화 검증 결과 보고 | ERP개발7Unit | 2026.05</span>
+  <span>대외비 — 내부 검토용</span>
+</div>
+</body>
+</html>
